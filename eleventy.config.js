@@ -127,6 +127,7 @@ const fetchPeopleFromCMS = async () => {
 						title
 						school
 						role
+						displayOrder
 						homepage
 						biography {
 							html
@@ -139,7 +140,11 @@ const fetchPeopleFromCMS = async () => {
         people.push(...page);
 
         if (page.length < pageSize) {
-            return people;
+            // Numbered people first (lowest first); everyone else keeps their current order after them
+            const last = Number.MAX_SAFE_INTEGER;
+            return people.sort(
+                (a, b) => (a.displayOrder ?? last) - (b.displayOrder ?? last)
+            );
         }
     }
 };
@@ -443,7 +448,10 @@ module.exports = function (config) {
                 policy: batch6?.policy || {},
                 softwares: batch7?.softwares || [],
                 links: batch8?.links || [],
-                projects: batch9?.projects || [],
+                // Dated projects first (newest first); undated ones keep their current order after them
+                projects: (batch9?.projects || []).sort((a, b) =>
+                    (b.date || '').localeCompare(a.date || '')
+                ),
                 learningResourceCategories:
                     batch10?.learningResourceCategories || [],
             };
