@@ -6,5 +6,6 @@
 		"plural": "Faculty",
 		"slug": "faculty-affiliates"
 	},
-	{ "name": "Affiliate", "plural": "Affiliates", "slug": "affiliates" }
+	{ "name": "Affiliate", "plural": "Affiliates", "slug": "affiliates" },
+	{ "name": "Alumni", "plural": "Alumni", "slug": "alumni" }
 ]
